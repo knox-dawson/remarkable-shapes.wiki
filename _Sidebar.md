@@ -1,6 +1,15 @@
 # remarkable-shapes wiki
 
 - [Home](Home)
-- [Examples](Examples)
+- [Commands](Commands)
 - [YAML Objects](YAML-Objects)
-- [Nested YAML](Nested-YAML)
+  - [YAML Example: basic-shapes](YAML-Example-basic-shapes)
+  - [YAML Example: simple-shapes-grid](YAML-Example-simple-shapes-grid)
+  - [YAML Example: text-and-image](YAML-Example-text-and-image)
+  - [YAML Example: more-involved-shapes](YAML-Example-more-involved-shapes)
+  - [YAML Example: rm2-outline](YAML-Example-rm2-outline)
+  - [YAML Example: rmpro-outline](YAML-Example-rmpro-outline)
+  - [YAML Example: nested-demo](YAML-Example-nested-demo)
+- [Ruby Method Calls](Ruby-Method-Calls)
+  - [Ruby Lambda Example: us-flag](Ruby-Lambda-Example-us-flag)
+  - [Ruby Lambda Example: shape-sampler](Ruby-Lambda-Example-shape-sampler)

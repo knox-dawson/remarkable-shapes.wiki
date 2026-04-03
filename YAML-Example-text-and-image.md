@@ -1,0 +1,54 @@
+[Home](Home) => [YAML Objects](YAML-Objects) => [YAML Example: text-and-image](YAML-Example-text-and-image)
+
+# YAML Example: text-and-image
+
+Figure. Text and image example
+
+![Text and image example](assets/text-and-image.png)
+
+## Example command
+
+```bash
+bin/generate_yaml --yaml examples/text-and-image.yml --output out/text-and-image.rmdoc
+```
+
+```yaml
+canvas:
+  width: 1200
+  height: 950
+  placement: top
+
+objects:
+  - type: text
+    x: 40
+    y: 20
+    width: 1120
+    height: 220
+    text: "remarkable-shapes 0.9.0-beta.2\nWrapped text and image pixel_gap example"
+    size: 62
+    stroke_width: 5
+    wrap: true
+    align: center
+    valign: center
+    color: black
+
+  - type: image
+    path: cat.png
+    x: 320
+    y: 250
+    width: 560
+    height: 500
+    pixel_gap: -0.10
+
+  - type: text
+    x: 100
+    y: 775
+    width: 960
+    height: 140
+    text: "Using type: image with pixel_gap: -0.10"
+    size: 42
+    stroke_width: 4
+    align: center
+    valign: center
+    color: blue
+```

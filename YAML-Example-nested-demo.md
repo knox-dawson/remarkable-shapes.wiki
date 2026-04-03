@@ -1,15 +1,17 @@
-[Home](Home) => [Examples](Examples) => [Nested YAML](Nested-YAML)
+[Home](Home) => [YAML Objects](YAML-Objects) => [YAML Example: nested-demo](YAML-Example-nested-demo)
 
-# Nested YAML
+# YAML Example: nested-demo
 
-Nested YAML lets one YAML scene include another YAML scene as a scaled object.
+Figure. Nested YAML demo
+
+![Nested YAML demo](assets/nested-demo.png)
 
 ## What it does
 
-- The child YAML file keeps its own local canvas
-- The parent `type: yaml` object provides a box
-- The child canvas is uniformly scaled to fit that box
-- The child result is centered inside the box
+- The child YAML file keeps its own local canvas.
+- The parent `type: yaml` object provides a box.
+- The child canvas is uniformly scaled to fit that box.
+- The child result is centered inside the box.
 
 ## Example files
 
@@ -19,10 +21,10 @@ Nested YAML lets one YAML scene include another YAML scene as a scaled object.
 ## Example command
 
 ```bash
-ruby bin/generate_yaml examples/nested-demo.yml out/nested-demo.rmdoc
+bin/generate_yaml --yaml examples/nested-demo.yml --output out/nested-demo.rmdoc
 ```
 
-## Example: nested-child.yml
+## nested-child.yml
 
 ```yaml
 canvas:
@@ -50,11 +52,7 @@ objects:
       - blue
 ```
 
-## Example: nested-demo.yml
-
-Figure 1. Nested YAML demo
-
-![Nested YAML demo](assets/nested-demo.png)
+## nested-demo.yml
 
 ```yaml
 canvas:
