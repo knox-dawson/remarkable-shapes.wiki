@@ -18,12 +18,23 @@ Render one YAML layout file.
 bin/generate_yaml --input examples/basic-shapes.yml --output out/basic-shapes.rmdoc
 ```
 
+If `--input` resolves through an external library root from `REMARKABLE_SHAPES_PATH` or `--shapes-path`, then a relative `--output` path is rooted to that same external library root. Otherwise, relative output paths are rooted to the current working directory.
+
 ## generate_shape
 
 Render one Ruby shape file.
 
 ```bash
 bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
+```
+
+Example using an external shapes library:
+
+```bash
+REMARKABLE_SHAPES_PATH=/path/to/remarkable-shapes-library \
+bin/generate_shape \
+  --input post-it/p-4u-wgro-m-01.rb \
+  --output post-it/out/p-4u-wgro-m-01.rmdoc
 ```
 
 ## generate_yaml_pages
