@@ -2,7 +2,7 @@
 
 # Ruby Lambda Example: shape-sampler
 
-[Figure](Figure-shape-sampler)
+![Shape Sampler](assets/shape-sampler.png)
 
 ## Example command
 

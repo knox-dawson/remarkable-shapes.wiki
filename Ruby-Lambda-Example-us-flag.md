@@ -2,7 +2,7 @@
 
 # Ruby Lambda Example: us-flag
 
-[Figure](Figure-us-flag)
+![U.S. Flag](assets/us-flag.png)
 
 ## Example command
 

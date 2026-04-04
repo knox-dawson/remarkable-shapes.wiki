@@ -2,8 +2,6 @@
 
 # YAML Example: simple-shapes-grid
 
-Figure. Simple shapes grid
-
 ![Simple shapes grid](assets/simple-shapes-grid.png)
 
 ## Example command

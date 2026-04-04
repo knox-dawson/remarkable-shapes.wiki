@@ -2,7 +2,7 @@
 
 # YAML Example: rmpro-outline
 
-[Figure](Figure-rmpro-outline)
+![RMPro Outline](assets/rmpro-outline.png)
 
 ## Example command
 

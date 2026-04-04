@@ -2,8 +2,6 @@
 
 # YAML Example: nested-demo
 
-Figure. Nested YAML demo
-
 ![Nested YAML demo](assets/nested-demo.png)
 
 ## What it does
@@ -82,7 +80,3 @@ objects:
     width: 420
     height: 280
 ```
-
-## Current limitation
-
-This first version supports placement and scaling, but not rotation of nested YAML objects.

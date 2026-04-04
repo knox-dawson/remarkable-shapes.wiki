@@ -2,7 +2,7 @@
 
 # YAML Example: rm2-outline
 
-[Figure](Figure-rm2-outline)
+![RM2 Outline](assets/rm2-outline.png)
 
 ## Example command
 

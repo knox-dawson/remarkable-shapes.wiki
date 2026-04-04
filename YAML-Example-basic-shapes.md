@@ -2,7 +2,7 @@
 
 # YAML Example: basic-shapes
 
-[Figure](Figure-basic-shapes)
+![Basic Shapes](assets/basic-shapes.png)
 
 ## Example command
 

@@ -2,8 +2,6 @@
 
 # YAML Example: more-involved-shapes
 
-Figure. More involved shapes
-
 ![More involved shapes](assets/more-involved-shapes.png)
 
 ## Example command

@@ -2,8 +2,6 @@
 
 # YAML Example: text-and-image
 
-Figure. Text and image example
-
 ![Text and image example](assets/text-and-image.png)
 
 ## Example command

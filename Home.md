@@ -6,7 +6,7 @@
 - [YAML Objects](YAML-Objects)
 - [Ruby Method Calls](Ruby-Method-Calls)
 
-`remarkable-shapes` creates a single `.rmdoc` file for each command you run. That `.rmdoc` can contain one object or many objects, including images, text, geometric shapes, and nested YAML scenes.
+`remarkable-shapes` creates a single `.rmdoc` file for each command you run. That `.rmdoc` can contain one object or many objects, including images, text, geometric shapes, and nested YAML layouts.
 
 ## Audience
 
@@ -21,9 +21,4 @@
 - YAML files can describe many objects on a single page
 - YAML files can also include other YAML files as scaled nested objects
 - PNG images can be converted directly into `.rmdoc` pages
-- If you want to combine several `.rmdoc` files into one, tools such as [`rmcat`](https://github.com/kg4zow/rm2-scripts/tree/main/rmcat/) may be useful
-
-## Notes
-
-- Most examples are easiest to test on rm2-sized pages because those also display reasonably on rmpro
-- Wiki pages are flat, so the breadcrumb trail shows logical structure rather than directory structure
+- If you want to combine several `.rmdoc` files into one, you might try [`rmcat`](https://github.com/kg4zow/rm2-scripts/tree/main/rmcat/).
