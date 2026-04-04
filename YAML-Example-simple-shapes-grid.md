@@ -7,7 +7,7 @@
 ## Example command
 
 ```bash
-bin/generate_yaml --yaml examples/simple-shapes-grid.yml --output out/simple-shapes-grid.rmdoc
+bin/generate_yaml --input examples/simple-shapes-grid.yml --output out/simple-shapes-grid.rmdoc
 ```
 
 ```yaml

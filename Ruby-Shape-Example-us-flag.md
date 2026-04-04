@@ -7,7 +7,7 @@
 ## Example command
 
 ```bash
-bin/generate_shape --shape examples/us-flag.rb --output out/us-flag.rmdoc
+bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
 ```
 
 ```ruby

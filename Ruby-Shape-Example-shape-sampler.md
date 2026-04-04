@@ -7,7 +7,7 @@
 ## Example command
 
 ```bash
-bin/generate_shape --shape examples/shape-sampler.rb --output out/shape-sampler.rmdoc
+bin/generate_shape --input examples/shape-sampler.rb --output out/shape-sampler.rmdoc
 ```
 
 ```ruby

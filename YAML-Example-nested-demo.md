@@ -19,7 +19,7 @@
 ## Example command
 
 ```bash
-bin/generate_yaml --yaml examples/nested-demo.yml --output out/nested-demo.rmdoc
+bin/generate_yaml --input examples/nested-demo.yml --output out/nested-demo.rmdoc
 ```
 
 ## nested-child.yml

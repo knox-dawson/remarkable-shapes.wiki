@@ -5,7 +5,7 @@
 
 # Ruby Method Calls
 
-These are the main Ruby-facing drawing methods that can be called inside a lambda rendered with `bin/generate_shape`.
+These are the main Ruby-facing drawing methods that can be called inside a lambda rendered with `bin/generate_shape --input ...`.
 
 ## Core layout and line methods
 
@@ -39,5 +39,5 @@ These are the main Ruby-facing drawing methods that can be called inside a lambd
 ## Example command
 
 ```bash
-bin/generate_shape --shape examples/us-flag.rb --output out/us-flag.rmdoc
+bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
 ```

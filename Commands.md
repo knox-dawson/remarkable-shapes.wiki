@@ -15,7 +15,7 @@ bin/generate_image --input examples/cat.png --output out/cat-image.rmdoc
 Render one YAML layout file.
 
 ```bash
-bin/generate_yaml --yaml examples/basic-shapes.yml --output out/basic-shapes.rmdoc
+bin/generate_yaml --input examples/basic-shapes.yml --output out/basic-shapes.rmdoc
 ```
 
 ## generate_shape
@@ -23,7 +23,7 @@ bin/generate_yaml --yaml examples/basic-shapes.yml --output out/basic-shapes.rmd
 Render one Ruby shape file.
 
 ```bash
-bin/generate_shape --shape examples/us-flag.rb --output out/us-flag.rmdoc
+bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
 ```
 
 ## generate_yaml_pages
