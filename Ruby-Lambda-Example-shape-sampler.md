@@ -1,6 +1,6 @@
-[Home](Home) => [Ruby Method Calls](Ruby-Method-Calls) => [Ruby Lambda Example: shape-sampler](Ruby-Lambda-Example-shape-sampler)
+[Home](Home) => [Ruby Method Calls](Ruby-Method-Calls) => [Ruby Shape Example: shape-sampler](Ruby-Shape-Example-shape-sampler)
 
-# Ruby Lambda Example: shape-sampler
+# Ruby Shape Example: shape-sampler
 
 ![Shape Sampler](assets/shape-sampler.png)
 

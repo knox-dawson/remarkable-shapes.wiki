@@ -1,6 +1,6 @@
-[Home](Home) => [Ruby Method Calls](Ruby-Method-Calls) => [Ruby Lambda Example: us-flag](Ruby-Lambda-Example-us-flag)
+[Home](Home) => [Ruby Method Calls](Ruby-Method-Calls) => [Ruby Shape Example: us-flag](Ruby-Shape-Example-us-flag)
 
-# Ruby Lambda Example: us-flag
+# Ruby Shape Example: us-flag
 
 ![U.S. Flag](assets/us-flag.png)
 

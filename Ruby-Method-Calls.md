@@ -1,7 +1,7 @@
 [Home](Home) => [Ruby Method Calls](Ruby-Method-Calls)
 
-- [Ruby Lambda Example: us-flag](Ruby-Lambda-Example-us-flag)
-- [Ruby Lambda Example: shape-sampler](Ruby-Lambda-Example-shape-sampler)
+- [Ruby Shape Example: us-flag](Ruby-Shape-Example-us-flag)
+- [Ruby Shape Example: shape-sampler](Ruby-Shape-Example-shape-sampler)
 
 # Ruby Method Calls
 

@@ -20,7 +20,7 @@ bin/generate_yaml --yaml examples/basic-shapes.yml --output out/basic-shapes.rmd
 
 ## generate_shape
 
-Render one Ruby lambda file.
+Render one Ruby shape file.
 
 ```bash
 bin/generate_shape --shape examples/us-flag.rb --output out/us-flag.rmdoc
