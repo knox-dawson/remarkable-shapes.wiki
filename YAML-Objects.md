@@ -14,9 +14,16 @@
 ## Core objects
 
 - `line`
+- `semicircle_fill`
 - `circle_fill`
 - `circle_outline`
 - `circle_outline_fill`
+- `isosceles_triangle_fill`
+- `isosceles_triangle_outline`
+- `isosceles_triangle_outline_fill`
+- `right_triangle_fill`
+- `right_triangle_outline`
+- `right_triangle_outline_fill`
 - `rectangle_fill`
 - `rectangle_outline`
 - `rectangle_outline_fill`
@@ -29,5 +36,6 @@
 - `polygon_outline`
 - `regular_polygon_outline`
 - `regular_polygon_fill`
+- `regular_polygon_outline_fill`
 - `parallelogram`
 - `yaml`

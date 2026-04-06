@@ -2,29 +2,28 @@
 
 # YAML Object Inventory
 
-This page is meant as a study guide for the current YAML object system.
+This page is a user-facing guide to the current YAML object system.
 
-It is not just a list of keys. The goal is to make it easier to judge:
+It is meant to help you understand:
 
-- whether each object is feature-complete enough
-- whether the APIs feel consistent across objects
-- whether there are obvious new objects or layout ideas worth adding
+- what each object does
+- what options it accepts
+- when to use one object instead of another
+- how the canvas and object boxes work together
 
 ## Big picture
 
-The current YAML model is very direct:
+The YAML model is direct:
 
 - a page has one `canvas`
-- the `canvas` defines a working coordinate system
-- each object is placed explicitly inside that canvas
+- the `canvas` defines the working coordinate system
+- each object is placed inside that canvas
 - most objects use either:
   - a box: `x`, `y`, `width`, `height`
-  - points: `x1`, `y1`, `x2`, `y2`, etc.
+  - points: `x1`, `y1`, `x2`, `y2`, and so on
   - or a point list: `points`
 
-There is currently no grid, margin, or flow layout system.
-
-That makes the API simple and predictable, but it also means page composition is manual.
+That makes the format predictable. You usually know exactly where an object will land.
 
 ## Canvas
 
@@ -59,12 +58,7 @@ Tips:
 - If you omit `width` and `height`, the canvas defaults to the full tablet size.
 - If you want a full-page design, keep the canvas equal to the tablet.
 - If you want a smaller design region, shrink the canvas and use `placement`.
-- This already gives a primitive version of “margin”, but only at the whole-canvas level.
-
-Consistency notes:
-
-- The canvas has a clean mental model.
-- It does not yet provide page subdivisions such as rows, columns, gutters, or cell padding.
+- A smaller centered canvas is a simple way to create margins.
 
 ## Common object ideas
 
@@ -75,7 +69,7 @@ Many objects share these ideas:
 - `brush` for pen choice
 - `stroke_width` for outlines or line work
 
-The renderer also supports prefixed style keys for dual-style objects:
+Dual-style objects also support prefixed style keys:
 
 - `fill_color`
 - `fill_rgba`
@@ -86,12 +80,7 @@ Tips:
 
 - Use `color` when you want tablet-native colors.
 - Use `rgba` when you want exact custom color control.
-- Prefer consistent object sizing by thinking in boxes first, even when the object internally converts that box into a circle or polygon.
-
-Consistency notes:
-
-- The style story is reasonably consistent.
-- The geometry story is less consistent because some objects are box-based and some are point-based.
+- Use `brush` when you want a different pen feel, such as highlighter or ballpoint.
 
 ## `line`
 
@@ -112,24 +101,22 @@ Keys:
 
 Tips:
 
-- This is the simplest object and a good baseline for API consistency.
-- It is useful for separators, borders, underlines, and simple construction guides.
-- If you ever want dashed lines, arrows, or polylines, those would naturally extend from this object family.
+- Good for separators, borders, underlines, and construction guides.
 
 ## `semicircle_fill`
 
 Purpose:
 
-- Draw a filled semicircle fitted inside a box.
+- Draw a filled semicircle.
 
 Keys:
 
 - `type`
-- `x`
-- `y`
-- `width`
-- `height`
+- either:
+  - `x`, `y`, `width`, `height`
+  - or `center_x`, `center_y`, `radius`
 - `direction`
+- `rotation`
 - `color` or `rgba`
 - `brush`
 
@@ -142,34 +129,27 @@ Current `direction` values:
 
 Tips:
 
-- This is useful for flags, icons, and cut-out shapes.
-- Because it is box-based, it composes well with rectangle-based layouts.
-
-Consistency notes:
-
-- This object is pleasantly box-based.
-- The directional API is specific but understandable.
+- Use `direction` when you want a simple named orientation.
+- Use `rotation` when you want direct angle control.
 
 ## `circle_fill`
 
 Purpose:
 
-- Draw a filled circle fitted into a box.
+- Draw a filled circle.
 
 Keys:
 
 - `type`
-- `x`
-- `y`
-- `width`
-- `height`
+- either:
+  - `x`, `y`, `width`, `height`
+  - or `center_x`, `center_y`, `radius`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- If `width` and `height` differ, the smaller dimension wins.
-- In practice, it is best to keep the box square unless you deliberately want “largest possible circle inside rectangle” behavior.
+- If you use box geometry and `width` and `height` differ, the smaller dimension wins.
 
 ## `circle_outline`
 
@@ -180,22 +160,16 @@ Purpose:
 Keys:
 
 - `type`
-- `x`
-- `y`
-- `width`
-- `height`
+- either:
+  - `x`, `y`, `width`, `height`
+  - or `center_x`, `center_y`, `radius`
 - `stroke_width`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- Keep `stroke_width` modest relative to the box size.
-- This object is better for badges, rings, and framing marks than for precise geometry.
-
-Consistency notes:
-
-- This is consistent with other outline objects.
+- Keep `stroke_width` modest relative to the radius.
 
 ## `circle_outline_fill`
 
@@ -206,10 +180,9 @@ Purpose:
 Keys:
 
 - `type`
-- `x`
-- `y`
-- `width`
-- `height`
+- either:
+  - `x`, `y`, `width`, `height`
+  - or `center_x`, `center_y`, `radius`
 - `stroke_width`
 - `fill_color` or `fill_rgba`
 - `outline_color` or `outline_rgba`
@@ -217,57 +190,123 @@ Keys:
 
 Tips:
 
-- This is a good model for split-style objects in general.
-- The prefixed style keys are one of the cleaner parts of the YAML API.
+- This is a good choice when you want a badge, token, or framed dot.
 
 ## `isosceles_triangle_fill`
 
 Purpose:
 
-- Draw a filled isosceles triangle from a centerline and triangle width.
+- Draw a filled isosceles triangle.
 
 Keys:
 
 - `type`
-- `x1`
-- `y1`
-- `x2`
-- `y2`
-- `triangle_width`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `triangle_width`
+  - or `x`, `y`, `width`, `height`
+- `direction`
+- `rotation`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- This is more construction-oriented than box-oriented.
-- It is powerful, but not as easy to reason about visually as a box-based triangle API would be.
+- Use the point-based form when you want exact control.
+- Use the box-based form when you want easier page layout.
+- For box-based triangles, `direction` is often simpler than `rotation`.
 
-Consistency notes:
+## `isosceles_triangle_outline`
 
-- This is one of the places where geometry style differs from the box-based objects.
+Purpose:
+
+- Draw an outlined isosceles triangle.
+
+Keys:
+
+- `type`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `triangle_width`
+  - or `x`, `y`, `width`, `height`
+- `direction`
+- `rotation`
+- `stroke_width`
+- `color` or `rgba`
+- `brush`
+
+## `isosceles_triangle_outline_fill`
+
+Purpose:
+
+- Draw an isosceles triangle with separate fill and outline styles.
+
+Keys:
+
+- `type`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `triangle_width`
+  - or `x`, `y`, `width`, `height`
+- `direction`
+- `rotation`
+- `stroke_width`
+- `fill_color` or `fill_rgba`
+- `outline_color` or `outline_rgba`
+- `brush`
 
 ## `right_triangle_fill`
 
 Purpose:
 
-- Draw a filled right triangle from three explicit points.
+- Draw a filled right triangle.
 
 Keys:
 
 - `type`
-- `x1`
-- `y1`
-- `x2`
-- `y2`
-- `x3`
-- `y3`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
+  - or `x`, `y`, `width`, `height`
+- `rotation`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- This is explicit and flexible.
-- It is less convenient than a box-driven triangle object when you just want a simple corner shape.
+- Use the point-based form for exact geometry.
+- Use the box-based form when you want a simple corner triangle.
+
+## `right_triangle_outline`
+
+Purpose:
+
+- Draw an outlined right triangle.
+
+Keys:
+
+- `type`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
+  - or `x`, `y`, `width`, `height`
+- `rotation`
+- `stroke_width`
+- `color` or `rgba`
+- `brush`
+
+## `right_triangle_outline_fill`
+
+Purpose:
+
+- Draw a right triangle with separate fill and outline styles.
+
+Keys:
+
+- `type`
+- either:
+  - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
+  - or `x`, `y`, `width`, `height`
+- `rotation`
+- `stroke_width`
+- `fill_color` or `fill_rgba`
+- `outline_color` or `outline_rgba`
+- `brush`
 
 ## `rectangle_fill`
 
@@ -282,13 +321,13 @@ Keys:
 - `y`
 - `width`
 - `height`
+- `rotation`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- This is a foundational layout object for panels, backgrounds, labels, and visual grouping.
-- If you later add grids or cell-based layout, this object will likely remain central.
+- This is one of the most useful layout objects for panels, blocks, and backgrounds.
 
 ## `rectangle_outline`
 
@@ -303,14 +342,14 @@ Keys:
 - `y`
 - `width`
 - `height`
+- `rotation`
 - `stroke_width`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- Good for debugging layouts as well as final designs.
-- If you prototype a future grid system, rectangle outlines would be a natural way to visualize cells.
+- Useful for frames, borders, and layout debugging.
 
 ## `rectangle_outline_fill`
 
@@ -325,6 +364,7 @@ Keys:
 - `y`
 - `width`
 - `height`
+- `rotation`
 - `stroke_width`
 - `fill_color` or `fill_rgba`
 - `outline_color` or `outline_rgba`
@@ -332,8 +372,7 @@ Keys:
 
 Tips:
 
-- This is one of the most useful objects for structured layouts.
-- It is also a good API reference point for any future dual-style objects.
+- This is a good default object when you want both a background area and a visible border.
 
 ## `star`
 
@@ -348,7 +387,7 @@ Keys:
 - `y`
 - `width`
 - `height`
-- `points`
+- `point_count`
 - `wide_point_percent`
 - `star_width`
 - `rotation`
@@ -360,12 +399,7 @@ Tips:
 
 - Use `color` or `rgba` for a uniform star.
 - Use `colors` for cycled multicolor stars.
-- This object is expressive, but it has more tuning knobs than most users will need.
-
-Consistency notes:
-
-- The object is powerful but comparatively complex.
-- It is one of the clearest examples where “feature-rich” and “API-simple” are in tension.
+- `point_count` controls how many arms the star has.
 
 ## `polygon_outline`
 
@@ -383,12 +417,7 @@ Keys:
 
 Tips:
 
-- This is the most direct “freeform geometry” object.
-- If a future grid system exists, this object would still be useful for exceptions and custom overlays.
-
-Consistency notes:
-
-- It is consistent with the point-list style used by `parallelogram`.
+- Use this when you already know the exact vertices you want.
 
 ## `regular_polygon_outline`
 
@@ -405,14 +434,16 @@ Keys:
 - `height`
 - `sides`
 - `rotation`
+- `direction`
 - `stroke_width`
 - `color` or `rgba`
 - `brush`
 
 Tips:
 
-- Good for hexagons, octagons, medallions, and technical diagrams.
-- Keep the box square for the most predictable results.
+- Keep the box square for the most predictable result.
+- For even-sided polygons, `direction` can be `horizontal` or `vertical`.
+- For odd-sided polygons, `direction` can be `up` or `down`.
 
 ## `regular_polygon_fill`
 
@@ -429,14 +460,42 @@ Keys:
 - `height`
 - `sides`
 - `rotation`
+- `direction`
 - `color` or `rgba`
 - `colors`
 - `brush`
 
 Tips:
 
-- `colors` gives multi-color fills, while `color` or `rgba` gives a single-color fill.
-- This object has a similar “simple or fancy” split to `star`.
+- `colors` gives alternating fill colors.
+- `color` or `rgba` gives a single fill color.
+
+## `regular_polygon_outline_fill`
+
+Purpose:
+
+- Draw a regular polygon with separate fill and outline styles.
+
+Keys:
+
+- `type`
+- `x`
+- `y`
+- `width`
+- `height`
+- `sides`
+- `rotation`
+- `direction`
+- `stroke_width`
+- either:
+  - `fill_color` or `fill_rgba`
+  - or `colors`
+- `outline_color` or `outline_rgba`
+- `brush`
+
+Tips:
+
+- This is useful when you want a visible border and an alternating fill pattern.
 
 ## `parallelogram`
 
@@ -457,8 +516,7 @@ Requirements:
 
 Tips:
 
-- This is a good example of an object that is very capable but geometry-heavy.
-- If you want a more approachable API later, a box-plus-skew version could coexist with this one.
+- This is best when you want exact geometry rather than a simple boxed shape.
 
 ## `text`
 
@@ -501,15 +559,8 @@ Current `valign` values:
 
 Tips:
 
-- This is already one of the most layout-aware objects because it understands a box.
-- `wrap` is currently off by default.
-- If you later add grid cells, this object should probably be a first-class beneficiary of that system.
-- A future default of `wrap: true` inside layout-managed cells would make sense.
-
-Consistency notes:
-
-- The text API is fairly rich and mostly coherent.
-- It is more “layout-minded” than the shape APIs.
+- Use `wrap: true` when you want text to stay inside a box width.
+- Use `align` and `valign` to place the text within the box.
 
 ## `image`
 
@@ -531,13 +582,8 @@ Keys:
 Tips:
 
 - The image is scaled to fit inside the target box while preserving aspect ratio.
-- `pixel_gap` controls spacing or overlap of the rendered cell grid.
-- Negative `pixel_gap` is useful when you want slightly tighter rendering.
-
-Consistency notes:
-
-- Like `text`, this object already behaves like a layout-aware box consumer.
-- It is a natural candidate for future cell or grid placement.
+- `pixel_gap` controls spacing or overlap of the rendered pixel grid.
+- Negative `pixel_gap` can make the image look tighter.
 
 ## `yaml`
 
@@ -556,13 +602,9 @@ Keys:
 
 Tips:
 
-- This is the most important composition object in the current system.
-- If you want multiple things in a notional “cell” today, a nested YAML file is the cleanest way to do it.
-- This object already hints at a component model, even without a formal layout system.
-
-Consistency notes:
-
-- The scaling-to-fit behavior here is likely relevant to any future grid design.
+- This is the main composition object.
+- Use it when you want to treat one YAML file as a reusable component inside another page.
+- It is also a good way to group several objects into one placed area.
 
 ## Current object families
 
@@ -571,59 +613,22 @@ The current objects naturally group into a few families:
 - Primitive geometry:
   `line`, `circle_fill`, `circle_outline`, `rectangle_fill`, `rectangle_outline`
 - Dual-style geometry:
-  `circle_outline_fill`, `rectangle_outline_fill`
+  `circle_outline_fill`, `rectangle_outline_fill`, triangle outline-fill variants, `regular_polygon_outline_fill`
 - Polygon and triangle geometry:
-  `isosceles_triangle_fill`, `right_triangle_fill`, `polygon_outline`, `regular_polygon_outline`, `regular_polygon_fill`, `parallelogram`, `star`
+  `isosceles_triangle_fill`, `isosceles_triangle_outline`, `isosceles_triangle_outline_fill`, `right_triangle_fill`, `right_triangle_outline`, `right_triangle_outline_fill`, `polygon_outline`, `regular_polygon_outline`, `regular_polygon_fill`, `regular_polygon_outline_fill`, `parallelogram`, `star`
 - Content objects:
   `text`, `image`
 - Composition objects:
   `yaml`
 
-## Patterns worth noticing
-
-Good patterns already present:
-
-- box-based placement is easy to understand
-- color handling is mostly consistent
-- brush handling is shared
-- dual-style objects use a sensible prefix pattern
-- `text`, `image`, and `yaml` already think in terms of fitting content into a box
-
-Places where the API is less uniform:
-
-- some objects are box-based, some are point-based
-- some filled objects accept one style, while others can cycle `colors`
-- `text` has rich layout controls, while shapes mostly do not
-- nested YAML already behaves compositionally, but there is no first-class layout object yet
-
-## Thoughts for future layout work
-
-Your proposed grid idea fits the current system surprisingly well.
-
-In particular:
-
-- `text`, `image`, and `yaml` already have “fit this thing into a box” behavior
-- many shapes already accept a box directly
-- nested YAML would be a strong way to allow multiple objects per cell later
-
-If you pursue a grid system, the current code suggests these questions:
-
-- should cell placement be additive to the existing box model, or a separate mode?
-- should `cell` and explicit `x`/`y` be mutually exclusive?
-- should one object per cell be the initial rule?
-- should `yaml` be the official way to compose multiple objects within one cell?
-- should `text` default to wrapping when layout-managed?
-
 ## Bottom line
 
-The current YAML object system is already good at explicit placement and single-object composition.
+If you are learning the system, the best starting objects are:
 
-The strongest existing foundation for a future layout system is not any one primitive shape.
-It is the box-based behavior shared by:
-
+- `rectangle_fill`
+- `rectangle_outline`
 - `text`
 - `image`
 - `yaml`
-- several of the regular shape objects
 
-So if you want to evolve the system, a grid or cell layout is a very natural next layer on top of what you already have.
+Those objects give you a good feel for how the canvas, boxes, colors, and nested layouts work.
