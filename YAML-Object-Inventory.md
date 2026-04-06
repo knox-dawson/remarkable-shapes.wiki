@@ -2,7 +2,7 @@
 
 # YAML Object Inventory
 
-This page is a user-facing guide to the current YAML object system.
+This page is a guide to the current YAML object system.
 
 It is meant to help you understand:
 
@@ -34,7 +34,9 @@ Current keys:
 - `tablet`
 - `width`
 - `height`
+- `margin`
 - `placement`
+- `grid`
 
 Current `tablet` values:
 
@@ -58,7 +60,44 @@ Tips:
 - If you omit `width` and `height`, the canvas defaults to the full tablet size.
 - If you want a full-page design, keep the canvas equal to the tablet.
 - If you want a smaller design region, shrink the canvas and use `placement`.
-- A smaller centered canvas is a simple way to create margins.
+- `margin` is a simpler way to create equal space around the working area.
+
+### Grid
+
+The canvas can also define a grid.
+
+Current grid keys:
+
+- `size`
+- `rows`
+- `cols`
+- `cell_padding`
+- `gutter`
+- `border`
+
+The simplest form is:
+
+```yaml
+canvas:
+  grid: 2x2
+```
+
+Or:
+
+```yaml
+canvas:
+  grid:
+    size: 2x2
+    cell_padding: 12
+    gutter: 20
+```
+
+Tips:
+
+- `margin` reduces the overall working area before the grid is calculated.
+- `gutter` adds spacing between cells.
+- `cell_padding` reduces the usable area inside each cell.
+- `border` draws an outline around every cell.
 
 ## Common object ideas
 
@@ -102,6 +141,7 @@ Keys:
 Tips:
 
 - Good for separators, borders, underlines, and construction guides.
+- This object currently does not use cell placement by itself. It still expects explicit endpoints.
 
 ## `semicircle_fill`
 
@@ -131,6 +171,7 @@ Tips:
 
 - Use `direction` when you want a simple named orientation.
 - Use `rotation` when you want direct angle control.
+- This object can be placed in a grid cell.
 
 ## `circle_fill`
 
@@ -150,6 +191,7 @@ Keys:
 Tips:
 
 - If you use box geometry and `width` and `height` differ, the smaller dimension wins.
+- This object can be placed in a grid cell.
 
 ## `circle_outline`
 
@@ -170,6 +212,7 @@ Keys:
 Tips:
 
 - Keep `stroke_width` modest relative to the radius.
+- This object can be placed in a grid cell.
 
 ## `circle_outline_fill`
 
@@ -191,6 +234,7 @@ Keys:
 Tips:
 
 - This is a good choice when you want a badge, token, or framed dot.
+- This object can be placed in a grid cell.
 
 ## `isosceles_triangle_fill`
 
@@ -214,6 +258,7 @@ Tips:
 - Use the point-based form when you want exact control.
 - Use the box-based form when you want easier page layout.
 - For box-based triangles, `direction` is often simpler than `rotation`.
+- This object can be placed in a grid cell.
 
 ## `isosceles_triangle_outline`
 
@@ -272,6 +317,7 @@ Tips:
 
 - Use the point-based form for exact geometry.
 - Use the box-based form when you want a simple corner triangle.
+- This object can be placed in a grid cell.
 
 ## `right_triangle_outline`
 
@@ -328,6 +374,7 @@ Keys:
 Tips:
 
 - This is one of the most useful layout objects for panels, blocks, and backgrounds.
+- This object can be placed in a grid cell.
 
 ## `rectangle_outline`
 
@@ -350,6 +397,7 @@ Keys:
 Tips:
 
 - Useful for frames, borders, and layout debugging.
+- This object can be placed in a grid cell.
 
 ## `rectangle_outline_fill`
 
@@ -373,6 +421,7 @@ Keys:
 Tips:
 
 - This is a good default object when you want both a background area and a visible border.
+- This object can be placed in a grid cell.
 
 ## `star`
 
@@ -400,6 +449,7 @@ Tips:
 - Use `color` or `rgba` for a uniform star.
 - Use `colors` for cycled multicolor stars.
 - `point_count` controls how many arms the star has.
+- This object can be placed in a grid cell.
 
 ## `polygon_outline`
 
@@ -444,6 +494,7 @@ Tips:
 - Keep the box square for the most predictable result.
 - For even-sided polygons, `direction` can be `horizontal` or `vertical`.
 - For odd-sided polygons, `direction` can be `up` or `down`.
+- This object can be placed in a grid cell.
 
 ## `regular_polygon_fill`
 
@@ -469,6 +520,7 @@ Tips:
 
 - `colors` gives alternating fill colors.
 - `color` or `rgba` gives a single fill color.
+- This object can be placed in a grid cell.
 
 ## `regular_polygon_outline_fill`
 
@@ -496,6 +548,7 @@ Keys:
 Tips:
 
 - This is useful when you want a visible border and an alternating fill pattern.
+- This object can be placed in a grid cell.
 
 ## `parallelogram`
 
@@ -517,6 +570,7 @@ Requirements:
 Tips:
 
 - This is best when you want exact geometry rather than a simple boxed shape.
+- This object currently does not use cell placement by itself. It still expects explicit points.
 
 ## `text`
 
@@ -561,6 +615,7 @@ Tips:
 
 - Use `wrap: true` when you want text to stay inside a box width.
 - Use `align` and `valign` to place the text within the box.
+- When text is placed in a grid cell, wrapping defaults to `true`.
 
 ## `image`
 
@@ -584,6 +639,7 @@ Tips:
 - The image is scaled to fit inside the target box while preserving aspect ratio.
 - `pixel_gap` controls spacing or overlap of the rendered pixel grid.
 - Negative `pixel_gap` can make the image look tighter.
+- This object can be placed in a grid cell.
 
 ## `yaml`
 
@@ -605,6 +661,7 @@ Tips:
 - This is the main composition object.
 - Use it when you want to treat one YAML file as a reusable component inside another page.
 - It is also a good way to group several objects into one placed area.
+- This object can be placed in a grid cell.
 
 ## Current object families
 
