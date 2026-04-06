@@ -1,5 +1,6 @@
 [Home](Home) => [YAML Objects](YAML-Objects)
 
+- [YAML Object Inventory](YAML-Object-Inventory)
 - [YAML Example: basic-shapes](YAML-Example-basic-shapes)
 - [YAML Example: simple-shapes-grid](YAML-Example-simple-shapes-grid)
 - [YAML Example: text-and-image](YAML-Example-text-and-image)
@@ -30,4 +31,3 @@
 - `regular_polygon_fill`
 - `parallelogram`
 - `yaml`
-
