@@ -6,6 +6,7 @@
   - [YAML Object Inventory](YAML-Object-Inventory)
   - [YAML Example: basic-shapes](YAML-Example-basic-shapes)
   - [YAML Example: simple-shapes-grid](YAML-Example-simple-shapes-grid)
+  - [YAML Example: grid-percent-annotations](YAML-Example-grid-percent-annotations)
   - [YAML Example: text-and-image](YAML-Example-text-and-image)
   - [YAML Example: more-involved-shapes](YAML-Example-more-involved-shapes)
   - [YAML Example: rm2-outline](YAML-Example-rm2-outline)

@@ -71,9 +71,12 @@ Current grid keys:
 - `size`
 - `rows`
 - `cols`
+- `row_sizes`
+- `column_sizes`
 - `cell_padding`
 - `gutter`
 - `border`
+- `annotations`
 
 The simplest form is:
 
@@ -92,12 +95,36 @@ canvas:
     gutter: 20
 ```
 
+You can also give relative row heights and column widths:
+
+```yaml
+canvas:
+  grid:
+    size: 2x3
+    row_sizes: 30% 70%
+    column_sizes: 20% 35% 45%
+```
+
+You can turn on cell annotations:
+
+```yaml
+canvas:
+  grid:
+    size: 2x2
+    annotations:
+      show: true
+```
+
 Tips:
 
 - `margin` reduces the overall working area before the grid is calculated.
 - `gutter` adds spacing between cells.
 - `cell_padding` reduces the usable area inside each cell.
+- `row_sizes` can define relative row heights.
+- `column_sizes` can define relative column widths.
 - `border` draws an outline around every cell.
+- `annotations` can draw borders and text labels for each cell.
+- `annotations.show` lets you keep annotation settings in place while turning the overlay on or off.
 
 ## Common object ideas
 
@@ -309,14 +336,23 @@ Keys:
 - either:
   - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
   - or `x`, `y`, `width`, `height`
+- `direction`
 - `rotation`
 - `color` or `rgba`
 - `brush`
+
+Current `direction` values:
+
+- `upper-left`
+- `upper-right`
+- `lower-left`
+- `lower-right`
 
 Tips:
 
 - Use the point-based form for exact geometry.
 - Use the box-based form when you want a simple corner triangle.
+- Use `direction` when you want to say which corner should hold the 90-degree angle.
 - This object can be placed in a grid cell.
 
 ## `right_triangle_outline`
@@ -331,6 +367,7 @@ Keys:
 - either:
   - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
   - or `x`, `y`, `width`, `height`
+- `direction`
 - `rotation`
 - `stroke_width`
 - `color` or `rgba`
@@ -348,6 +385,7 @@ Keys:
 - either:
   - `x1`, `y1`, `x2`, `y2`, `x3`, `y3`
   - or `x`, `y`, `width`, `height`
+- `direction`
 - `rotation`
 - `stroke_width`
 - `fill_color` or `fill_rgba`
