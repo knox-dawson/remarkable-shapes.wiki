@@ -2,6 +2,11 @@
 
 - [Home](Home)
 - [Commands](Commands)
+  - [generate_yaml_book](Generate-YAML-Book)
+    - [YAML page list format](Generate-YAML-Book-yaml-list)
+    - [Template page format](Generate-YAML-Book-template)
+    - [Items YAML format](Generate-YAML-Book-items-yaml)
+    - [Image directory shortcut](Generate-YAML-Book-image-dir)
 - [YAML Objects](YAML-Objects)
   - [YAML Object Inventory](YAML-Object-Inventory)
   - [YAML Example: basic-shapes](YAML-Example-basic-shapes)

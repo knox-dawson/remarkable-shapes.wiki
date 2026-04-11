@@ -1,5 +1,7 @@
 [Home](Home) => [Commands](Commands)
 
+- [generate_yaml_book](Generate-YAML-Book)
+
 # Commands
 
 ## generate_image
@@ -45,3 +47,14 @@ This is a special-purpose batch shortcut to create multiple yaml files at once.
 ```bash
 bin/generate_yaml_pages --image-dir emoji --layout 3x5 --output-dir examples/emoji-pages --prefix emoji --outer-padding 40 --cell-gap 30 --pixel-gap -0.10
 ```
+
+## generate_yaml_book
+
+Build a multipage `.rmdoc` from either:
+
+- an ordered YAML page list
+- or a cover page plus a page template and items
+
+See:
+
+- [generate_yaml_book](Generate-YAML-Book)
