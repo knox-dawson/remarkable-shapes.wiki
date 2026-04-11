@@ -50,3 +50,4 @@ Notes:
 
 - Item image paths are resolved relative to the items file.
 - Generated page YAML files get image paths rewritten relative to the generated page location.
+- In the template workflow, each item is assigned to one grid cell on the page and template objects can use `cell: auto` to refer to that assigned cell.

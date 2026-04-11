@@ -20,6 +20,8 @@ How it works:
 - all `*.png` files in the directory are collected in sorted order
 - each file becomes one item
 - the default label is the image basename without `.png`
+- page capacity still comes from the template canvas grid
+- template objects can use `cell: auto` to place an image and its label into the same assigned cell
 
 So a directory like:
 

@@ -53,5 +53,8 @@ Notes:
 - `--output` is the final multipage `.rmdoc`.
 - `--output-dir` is the working directory for generated YAML, page `.rmdoc` files, and the saved `rmcat` script.
 - `--prefix` controls the generated page filenames when using a template.
+- In the template workflow, the page grid determines how many items fit on each page.
+- Template objects can use `cell: auto` so the image and its label share the same assigned grid cell.
+- Fixed `objects:` in the template file are copied to every generated page.
 - If you want to inspect or rerun the final concatenation step yourself, keep the generated `rmcat` script.
 - `rmcat` is expected to be installed separately.

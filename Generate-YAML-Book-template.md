@@ -20,7 +20,6 @@ The template file contains:
 
 - `canvas`
 - optional fixed `objects`
-- `slots`
 - `template`
 
 Example template:
@@ -34,19 +33,20 @@ canvas:
     size: 2x2
     cell_padding: 10
 
-slots:
-  - image_cell: 1
-    label_cell: 3
-  - image_cell: 2
-    label_cell: 4
+objects:
+  - type: rectangle_outline
+    stroke_width: 4
+    color: black
 
 template:
   - type: image
-    cell: "{{image_cell}}"
+    cell: auto
+    placement: top
     path: "{{image}}"
 
   - type: text
-    cell: "{{label_cell}}"
+    cell: auto
+    placement: bottom
     text: "{{label}}"
     size: 20
     stroke_width: 2
@@ -57,9 +57,13 @@ template:
 
 How it works:
 
-- each entry in `slots` describes one position on the page
-- each item from the items source is merged with one slot
-- each object under `template` is repeated for each slot/item pair
-- placeholders like `{{image}}`, `{{label}}`, or `{{image_cell}}` are replaced when pages are generated
+- the template `canvas.grid` determines how many items fit on each page
+- items are assigned to grid cells in order: item 1 goes to cell 1, item 2 goes to cell 2, and so on
+- `cell: auto` means “use this item’s assigned cell”
+- each object under `template` is repeated once for each item on the page
+- multiple template objects can share the same `cell: auto`, so an image and its label can both use one cell with different `placement` values
+- placeholders like `{{image}}`, `{{label}}`, `{{page_number}}`, `{{item_number}}`, and `{{cell}}` are replaced when pages are generated
 
 You can also include fixed page content with normal `objects:` if every generated page should share some static elements.
+
+Those fixed objects do not need a `cell`. If they also omit `x`, `y`, `width`, and `height`, their box defaults to the full canvas.
