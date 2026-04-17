@@ -263,6 +263,49 @@ Tips:
 - This is a good choice when you want a badge, token, or framed dot.
 - This object can be placed in a grid cell.
 
+## `circle_png_fill`
+
+Purpose:
+
+- Draw a circle by rasterizing an RGBA pixel grid and then rendering it through the image-grid path.
+
+Keys:
+
+- `type`
+- `x`, `y`, `width`, `height`
+- `pixel_size`
+- `antialias_samples`
+- `color` or `rgba`
+- `brush`
+
+Tips:
+
+- This is useful when you want to explore bounds behavior with image-style rendering instead of a wide stroke.
+- `pixel_size` controls the generated raster resolution in page units.
+- The circle is fit to the smaller box dimension, like the vector `circle_fill`.
+
+## `circle_png_outline_fill`
+
+Purpose:
+
+- Draw a rasterized circle fill with a standard vector outline.
+
+Keys:
+
+- `type`
+- `x`, `y`, `width`, `height`
+- `pixel_size`
+- `antialias_samples`
+- `stroke_width`
+- `fill_color` or `fill_rgba`
+- `outline_color` or `outline_rgba`
+- `brush`
+
+Tips:
+
+- The fill is rasterized, but the outline is drawn with the normal line-based circle outline path.
+- This is a good comparison object against `circle_outline_fill` when testing bounds.
+
 ## `isosceles_triangle_fill`
 
 Purpose:
@@ -461,6 +504,54 @@ Tips:
 - This is a good default object when you want both a background area and a visible border.
 - This object can be placed in a grid cell.
 
+## `rectangle_png_fill`
+
+Purpose:
+
+- Draw a rectangle by rasterizing an RGBA pixel grid and then rendering it through the image-grid path.
+
+Keys:
+
+- `type`
+- `x`
+- `y`
+- `width`
+- `height`
+- `pixel_size`
+- `antialias_samples`
+- `color` or `rgba`
+- `brush`
+
+Tips:
+
+- This is useful when you want image-style rendering without needing an external PNG file.
+- `pixel_size` trades off smoothness against output complexity.
+
+## `rectangle_png_outline_fill`
+
+Purpose:
+
+- Draw a rasterized rectangle fill with a standard vector outline.
+
+Keys:
+
+- `type`
+- `x`
+- `y`
+- `width`
+- `height`
+- `pixel_size`
+- `antialias_samples`
+- `stroke_width`
+- `fill_color` or `fill_rgba`
+- `outline_color` or `outline_rgba`
+- `brush`
+
+Tips:
+
+- The fill is rasterized, but the outline is drawn with the normal line-based rectangle outline path.
+- It can be useful for experimenting with whether raster-like fills behave differently on-device.
+
 ## `star`
 
 Purpose:
@@ -655,6 +746,40 @@ Tips:
 - Use `align` and `valign` to place the text within the box.
 - When text is placed in a grid cell, wrapping defaults to `true`.
 
+## `shadow_text`
+
+Purpose:
+
+- Draw line-font text twice: once as a shadow offset by `shadow_dx` / `shadow_dy`, then again as the main text.
+
+Keys:
+
+- `type`
+- `x`
+- `y`
+- `width`
+- `height`
+- `text`
+- `size`
+- `stroke_width`
+- `line_spacing`
+- `style`
+- `mono`
+- `wrap`
+- `align`
+- `valign`
+- `color` or `rgba`
+- `brush`
+- `shadow_dx`
+- `shadow_dy`
+- `shadow_color` or `shadow_rgba`
+- `shadow_brush`
+
+Tips:
+
+- Alignment and wrapping use the combined main-plus-shadow footprint, so negative shadow offsets still stay inside the box.
+- When shadow text is placed in a grid cell, wrapping defaults to `true`.
+
 ## `image`
 
 Purpose:
@@ -675,6 +800,7 @@ Keys:
 Tips:
 
 - The image is scaled to fit inside the target box while preserving aspect ratio.
+- When the fitted image does not fill the box in one dimension, `placement` controls where it sits in the leftover space.
 - `pixel_gap` controls spacing or overlap of the rendered pixel grid.
 - Negative `pixel_gap` can make the image look tighter.
 - This object can be placed in a grid cell.
@@ -699,6 +825,7 @@ Tips:
 - This is the main composition object.
 - Use it when you want to treat one YAML file as a reusable component inside another page.
 - It is also a good way to group several objects into one placed area.
+- When the nested canvas is scaled to fit and leaves extra space, `placement` controls where it sits inside the target box.
 - This object can be placed in a grid cell.
 
 ## Current object families

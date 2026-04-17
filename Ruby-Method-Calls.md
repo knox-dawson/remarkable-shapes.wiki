@@ -13,6 +13,7 @@ These are the main Ruby-facing drawing methods that can be called inside a lambd
 - `draw_box`
 - `draw_line`
 - `text`
+- `shadow_text`
 
 ## Filled geometry
 
