@@ -7,6 +7,8 @@
 - [YAML Objects](YAML-Objects)
 - [Ruby Method Calls](Ruby-Method-Calls)
 
+Current docs target: `0.9.0-beta.5`
+
 The project, `remarkable-shapes`, has commands to create single-page `.rmdoc` files.
 
 Each `.rmdoc` page can contain one or more objects, including images, text, geometric shapes, etc.
@@ -23,6 +25,7 @@ Each `.rmdoc` page can contain one or more objects, including images, text, geom
 - A PNG image can be converted directly into an `.rmdoc` page
 - YAML files can be used to describe many objects for a single page
 - YAML files can also include other YAML files as scaled nested objects
+- Markdown can be parsed into paginated YAML pages and then built into a multipage `.rmdoc` book
 
 ## Post-processing
 

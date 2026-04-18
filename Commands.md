@@ -1,6 +1,7 @@
 [Home](Home) => [Commands](Commands)
 
 - [generate_yaml_book](Generate-YAML-Book)
+- [generate_markdown_book](Generate-Markdown-Book)
 
 # Commands
 
@@ -58,6 +59,31 @@ Build a multipage `.rmdoc` from either:
 See:
 
 - [generate_yaml_book](Generate-YAML-Book)
+
+## generate_markdown_book
+
+Parse markdown, generate intermediate YAML pages, and build a multipage `.rmdoc` book.
+
+```bash
+bin/generate_markdown_book --input notes.md --output out/notes.rmdoc
+```
+
+Useful options:
+
+- `--config` to apply a partial markdown rendering config override
+- `--dump-default-config` to write the built-in config template to a file
+- `--skip-rmcat` to stop after generating YAML pages, page `.rmdoc` files, and the concat script
+
+Notes:
+
+- the final `--output` path is resolved relative to the current working directory if it is not absolute
+- if `--output-dir` is omitted, the working directory defaults to `out/<basename-of-output>`
+- if `--concat-script` is omitted, a default rmcat script path is generated under the working directory
+- concatenation still runs by default unless `--skip-rmcat` is given
+
+See:
+
+- [generate_markdown_book](Generate-Markdown-Book)
 
 ## generate_font_samples
 

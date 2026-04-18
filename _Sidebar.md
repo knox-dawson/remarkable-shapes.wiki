@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Commands](Commands)
   - [generate_yaml_book](Generate-YAML-Book)
+  - [generate_markdown_book](Generate-Markdown-Book)
     - [YAML page list format](Generate-YAML-Book-yaml-list)
     - [Template page format](Generate-YAML-Book-template)
     - [Items YAML format](Generate-YAML-Book-items-yaml)
