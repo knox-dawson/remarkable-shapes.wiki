@@ -7,6 +7,7 @@
     - [Template page format](Generate-YAML-Book-template)
     - [Items YAML format](Generate-YAML-Book-items-yaml)
     - [Image directory shortcut](Generate-YAML-Book-image-dir)
+- [Fonts](Fonts)
 - [YAML Objects](YAML-Objects)
   - [YAML Object Inventory](YAML-Object-Inventory)
   - [YAML Example: basic-shapes](YAML-Example-basic-shapes)

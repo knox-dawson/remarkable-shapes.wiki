@@ -58,3 +58,23 @@ Build a multipage `.rmdoc` from either:
 See:
 
 - [generate_yaml_book](Generate-YAML-Book)
+
+## generate_font_samples
+
+Generate one sample page per available font family.
+
+```bash
+bin/generate_font_samples
+```
+
+This command:
+
+- reads the actual glyph coverage from each font JSON
+- writes matching YAML files under `examples/`
+- renders matching `.rmdoc` files under `out/`
+
+Notes:
+
+- `line_font_mono` uses the base `line_font` glyph coverage, then renders that set with monospaced spacing
+- invisible or escaped placeholder keys such as literal `\u2008` entries are skipped
+- the generated pages are meant for visual inspection, not as a normative character set definition

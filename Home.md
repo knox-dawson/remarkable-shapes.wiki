@@ -3,6 +3,7 @@
 [Home](Home)
 
 - [Commands](Commands)
+- [Fonts](Fonts)
 - [YAML Objects](YAML-Objects)
 - [Ruby Method Calls](Ruby-Method-Calls)
 

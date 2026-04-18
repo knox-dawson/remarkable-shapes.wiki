@@ -42,3 +42,30 @@ These are the main Ruby-facing drawing methods that can be called inside a lambd
 ```bash
 bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
 ```
+
+## Text methods
+
+`text` and `shadow_text` both accept `font:` for font-family selection.
+
+Current families:
+
+- `:line_font`
+- `:line_font_italic`
+- `:line_font_cursive`
+- `:line_font_mono`
+- `:relief_singleline`
+- `:relief_singleline_italic`
+
+Example:
+
+```ruby
+Remarkable::Shapes.text(page, "Hello", 100, 200, font: :relief_singleline)
+```
+
+Temporary compatibility notes:
+
+- `style: :italic` maps to `:line_font_italic`
+- `style: :cursive` maps to `:line_font_cursive`
+- `mono: true` maps to `:line_font_mono`
+
+See [Fonts](Fonts) for the current layout and sample-generation tools.

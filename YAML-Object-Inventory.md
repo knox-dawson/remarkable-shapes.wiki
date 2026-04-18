@@ -718,6 +718,7 @@ Keys:
 - `size`
 - `stroke_width`
 - `line_spacing`
+- `font`
 - `style`
 - `mono`
 - `wrap`
@@ -745,6 +746,8 @@ Tips:
 - Use `wrap: true` when you want text to stay inside a box width.
 - Use `align` and `valign` to place the text within the box.
 - When text is placed in a grid cell, wrapping defaults to `true`.
+- `font` is now the primary font selector. See [Fonts](Fonts).
+- `style` and `mono` still work during the current beta transition, but they are temporary compatibility paths.
 
 ## `shadow_text`
 
@@ -763,6 +766,7 @@ Keys:
 - `size`
 - `stroke_width`
 - `line_spacing`
+- `font`
 - `style`
 - `mono`
 - `wrap`
@@ -779,6 +783,8 @@ Tips:
 
 - Alignment and wrapping use the combined main-plus-shadow footprint, so negative shadow offsets still stay inside the box.
 - When shadow text is placed in a grid cell, wrapping defaults to `true`.
+- `font` is now the primary font selector. See [Fonts](Fonts).
+- `style` and `mono` still work during the current beta transition, but they are temporary compatibility paths.
 
 ## `image`
 
