@@ -42,13 +42,13 @@ config/markdown_defaults.yml
 You can dump a copy for editing:
 
 ```bash
-bin/generate_markdown_book --dump-default-config markdown-config.yml
+bin/generate_markdown_book --dump-default-config markdown_defaults.yml
 ```
 
 Then apply it with:
 
 ```bash
-bin/generate_markdown_book --input notes.md --config markdown-config.yml --output out/notes.rmdoc
+bin/generate_markdown_book --input notes.md --config markdown_defaults.yml --output out/notes.rmdoc
 ```
 
 User config is merged onto the built-in defaults, so partial override files are fine.
