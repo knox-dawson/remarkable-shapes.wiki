@@ -801,6 +801,7 @@ Keys:
 - `width`
 - `height`
 - `pixel_gap`
+- `downsample`
 - `brush`
 
 Tips:
@@ -809,6 +810,7 @@ Tips:
 - When the fitted image does not fill the box in one dimension, `placement` controls where it sits in the leftover space.
 - `pixel_gap` controls spacing or overlap of the rendered pixel grid.
 - Negative `pixel_gap` can make the image look tighter.
+- `downsample` averages each `N x N` block of source pixels before rendering. Use `2` for 4-pixel blocks, `3` for 9-pixel blocks, and so on.
 - This object can be placed in a grid cell.
 
 ## `yaml`
