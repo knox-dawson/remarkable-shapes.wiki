@@ -66,6 +66,7 @@ Current first-pass support includes:
 
 - headings
 - paragraphs
+- inline bold and italics
 - unordered lists
 - ordered lists
 - blockquotes
