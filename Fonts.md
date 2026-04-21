@@ -14,6 +14,7 @@ The current font families live under `data/` in the main repository and are sele
 - `line_font_mono`
 - `relief_singleline`
 - `relief_singleline_italic`
+- `relief_singleline_mono`
 
 ## Data layout
 
@@ -25,6 +26,7 @@ Current family layout in the main repo:
 - `data/line_font_mono/mono.json`
 - `data/relief_singleline/plain.json`
 - `data/relief_singleline_italic/plain.json`
+- `data/relief_singleline_mono/mono.json`
 
 ## YAML usage
 
@@ -76,6 +78,14 @@ This converts suitable UFO glyph data into the stroke JSON format used by `remar
 
 It is best suited to simple or single-line/open-path UFO sources.
 
+```bash
+bin/line_font_to_mono
+```
+
+This converts stroke-font JSON into a monospaced variant using the same stroke format.
+
+`--target-width` controls the generated mono advance width, so changing it affects spacing after you regenerate the JSON.
+
 ## Sample pages
 
 The repo also includes:
@@ -93,3 +103,9 @@ It:
 - renders `.rmdoc` pages under `out/`
 
 The generated font pages are useful for checking spacing, missing glyphs, and overall appearance.
+
+The checked-in sample pages currently include:
+
+- `examples/font-page-line_font_mono.yml`
+- `examples/font-page-relief_singleline_mono.yml`
+- matching `.rmdoc` files under `out/`
