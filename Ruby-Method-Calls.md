@@ -53,8 +53,11 @@ Current families:
 - `:line_font_italic`
 - `:line_font_cursive`
 - `:line_font_mono`
+- `:noto_lines_mono`
+- `:noto_lines_mono_filled`
 - `:relief_singleline`
 - `:relief_singleline_italic`
+- `:relief_singleline_mono`
 
 Example:
 
@@ -62,10 +65,6 @@ Example:
 Remarkable::Shapes.text(page, "Hello", 100, 200, font: :relief_singleline)
 ```
 
-Temporary compatibility notes:
-
-- `style: :italic` maps to `:line_font_italic`
-- `style: :cursive` maps to `:line_font_cursive`
-- `mono: true` maps to `:line_font_mono`
+Use explicit `font:` family names. `style:` and `mono:` are no longer font-family compatibility aliases.
 
 See [Fonts](Fonts) for the current layout and sample-generation tools.

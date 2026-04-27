@@ -98,9 +98,11 @@ This command:
 - reads the actual glyph coverage from each font JSON
 - writes matching YAML files under `examples/`
 - renders matching `.rmdoc` files under `out/`
+- includes `noto_lines_mono` and `noto_lines_mono_filled` sample pages
 
 Notes:
 
 - `line_font_mono` uses the base `line_font` glyph coverage, then renders that set with monospaced spacing
+- `noto_lines_mono` renders hollow outline contours; `noto_lines_mono_filled` adds hatch fill strokes
 - invisible or escaped placeholder keys such as literal `\u2008` entries are skipped
 - the generated pages are meant for visual inspection, not as a normative character set definition
