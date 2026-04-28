@@ -811,7 +811,7 @@ Tips:
 
 Purpose:
 
-- Embed a PNG image into a box as a native tablet image item.
+- Embed a PNG or JPEG image into a box as a native tablet image item.
 - Requires reMarkable tablet software 3.27 or later.
 
 Keys:
@@ -832,7 +832,7 @@ Tips:
 - The image is scaled to fit inside the target box while preserving aspect ratio.
 - When the fitted image does not fill the box in one dimension, `placement` controls where it sits in the leftover space.
 - Use `stretch: true` only when you want the image to fill the exact box even if that changes the aspect ratio.
-- `file_name` and `uuid` are optional. If omitted, the generator creates a UUID-backed PNG filename.
+- `file_name` and `uuid` are optional. If omitted, the generator creates a UUID-backed image filename using the source file extension.
 - This object can be placed in a grid cell.
 
 ## `yaml`

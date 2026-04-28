@@ -18,7 +18,7 @@ Use this when you want the image converted into drawable line content instead of
 
 ## generate_native_image
 
-Embed a single PNG as a native tablet image item.
+Embed a single PNG or JPEG as a native tablet image item.
 
 Requires reMarkable tablet software 3.27 or later.
 
