@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Commands](Commands)
+  - [generate_native_image](Generate-Native-Image)
   - [generate_markdown_book](Generate-Markdown-Book)
   - [generate_yaml_book](Generate-YAML-Book)
     - [YAML page list format](Generate-YAML-Book-yaml-list)

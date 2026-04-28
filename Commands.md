@@ -2,16 +2,33 @@
 
 - [generate_yaml_book](Generate-YAML-Book)
 - [generate_markdown_book](Generate-Markdown-Book)
+- [generate_native_image](Generate-Native-Image)
 
 # Commands
 
 ## generate_image
 
-Render a single PNG image.
+Render a single PNG image as strokes.
 
 ```bash
 bin/generate_image --input examples/cat.png --output out/cat-image.rmdoc
 ```
+
+Use this when you want the image converted into drawable line content instead of depending on native image support on the tablet.
+
+## generate_native_image
+
+Embed a single PNG as a native tablet image item.
+
+Requires reMarkable tablet software 3.17 or later.
+
+```bash
+bin/generate_native_image --input examples/cat.png --output out/cat-native-image.rmdoc
+```
+
+See:
+
+- [generate_native_image](Generate-Native-Image)
 
 ## generate_yaml
 

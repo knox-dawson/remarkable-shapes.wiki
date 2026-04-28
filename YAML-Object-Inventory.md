@@ -784,7 +784,7 @@ Tips:
 
 Purpose:
 
-- Render a PNG image into a box.
+- Render a PNG image into a box as stroke content.
 
 Keys:
 
@@ -805,6 +805,34 @@ Tips:
 - `pixel_gap` controls spacing or overlap of the rendered pixel grid.
 - Negative `pixel_gap` can make the image look tighter.
 - `downsample` averages each `N x N` block of source pixels before rendering. Use `2` for 4-pixel blocks, `3` for 9-pixel blocks, and so on.
+- This object can be placed in a grid cell.
+
+## `native_image`
+
+Purpose:
+
+- Embed a PNG image into a box as a native tablet image item.
+- Requires reMarkable tablet software 3.17 or later.
+
+Keys:
+
+- `type`
+- `path`
+- `x`
+- `y`
+- `width`
+- `height`
+- `placement`
+- `stretch`
+- `file_name`
+- `uuid`
+
+Tips:
+
+- The image is scaled to fit inside the target box while preserving aspect ratio.
+- When the fitted image does not fill the box in one dimension, `placement` controls where it sits in the leftover space.
+- Use `stretch: true` only when you want the image to fill the exact box even if that changes the aspect ratio.
+- `file_name` and `uuid` are optional. If omitted, the generator creates a UUID-backed PNG filename.
 - This object can be placed in a grid cell.
 
 ## `yaml`
@@ -841,7 +869,7 @@ The current objects naturally group into a few families:
 - Polygon and triangle geometry:
   `isosceles_triangle_fill`, `isosceles_triangle_outline`, `isosceles_triangle_outline_fill`, `right_triangle_fill`, `right_triangle_outline`, `right_triangle_outline_fill`, `polygon_outline`, `regular_polygon_outline`, `regular_polygon_fill`, `regular_polygon_outline_fill`, `parallelogram`, `star`
 - Content objects:
-  `text`, `image`
+  `text`, `image`, `native_image`
 - Composition objects:
   `yaml`
 
@@ -853,6 +881,7 @@ If you are learning the system, the best starting objects are:
 - `rectangle_outline`
 - `text`
 - `image`
+- `native_image`
 - `yaml`
 
 Those objects give you a good feel for how the canvas, boxes, colors, and nested layouts work.

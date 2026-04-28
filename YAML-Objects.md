@@ -29,6 +29,7 @@
 - `rectangle_outline`
 - `rectangle_outline_fill`
 - `image`
+- `native_image`
 - `text`
 
 ## More advanced objects

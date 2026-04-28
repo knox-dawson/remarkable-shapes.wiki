@@ -22,7 +22,7 @@ Each `.rmdoc` page can contain one or more objects, including images, text, geom
 ## Broad description
 
 - Most binaries in the project create one single-page `.rmdoc` file per call
-- A PNG image can be converted directly into an `.rmdoc` page
+- A PNG image can be converted directly into an `.rmdoc` page, either as rendered strokes or as a native tablet image item for reMarkable tablet software 3.17 or later
 - YAML files can be used to describe many objects for a single page
 - YAML files can also include other YAML files as scaled nested objects
 - Markdown can be parsed into paginated YAML pages and then built into a multipage `.rmdoc` book
