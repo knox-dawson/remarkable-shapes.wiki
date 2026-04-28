@@ -20,7 +20,7 @@ Use this when you want the image converted into drawable line content instead of
 
 Embed a single PNG as a native tablet image item.
 
-Requires reMarkable tablet software 3.17 or later.
+Requires reMarkable tablet software 3.27 or later.
 
 ```bash
 bin/generate_native_image --input examples/cat.png --output out/cat-native-image.rmdoc

@@ -4,7 +4,7 @@
 
 Embed a single PNG as a native tablet image item in a new `.rmdoc` file.
 
-Requires reMarkable tablet software 3.17 or later.
+Requires reMarkable tablet software 3.27 or later.
 
 ```bash
 bin/generate_native_image \
@@ -42,6 +42,6 @@ Placement options:
 
 ## Native image vs rendered image
 
-Use `generate_native_image` when you want tablet software 3.17 or later to display the PNG as a native image.
+Use `generate_native_image` when you want tablet software 3.27 or later to display the PNG as a native image.
 
 Use `generate_image` when you want the PNG converted into stroke content. Stroke-rendered images are larger and less faithful, but they do not depend on native image-item support.

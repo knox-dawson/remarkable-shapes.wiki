@@ -812,7 +812,7 @@ Tips:
 Purpose:
 
 - Embed a PNG image into a box as a native tablet image item.
-- Requires reMarkable tablet software 3.17 or later.
+- Requires reMarkable tablet software 3.27 or later.
 
 Keys:
 
