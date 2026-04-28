@@ -7,7 +7,7 @@
 - [YAML Objects](YAML-Objects)
 - [Ruby Method Calls](Ruby-Method-Calls)
 
-Current docs target: `0.9.0-beta.6`
+Current docs target: `0.9.0-beta.7`
 
 The project, `remarkable-shapes`, has commands to create single-page `.rmdoc` files.
 
