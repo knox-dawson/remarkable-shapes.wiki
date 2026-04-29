@@ -2,7 +2,7 @@
 
 # generate_markdown_book
 
-`bin/generate_markdown_book` parses markdown through `kramdown`, converts supported markdown blocks into YAML objects, renders per-page `.rmdoc` files, and optionally concatenates them into one multipage `.rmdoc` book.
+`bin/generate_markdown_book` converts supported markdown blocks into YAML objects, renders per-page `.rmdoc` files, and concatenates them into one multipage `.rmdoc` book.
 
 ## Basic usage
 
@@ -33,13 +33,13 @@ typically produces:
 
 ## Config
 
-The markdown pipeline uses a built-in default config:
+The markdown pipeline uses a default settings, as shown in this dumped config file:
 
 ```text
 config/markdown_defaults.yml
 ```
 
-You can dump a copy for editing:
+You can dump a new copy (e.g., for editing):
 
 ```bash
 bin/generate_markdown_book --dump-default-config markdown_defaults.yml
@@ -48,7 +48,7 @@ bin/generate_markdown_book --dump-default-config markdown_defaults.yml
 Then apply it with:
 
 ```bash
-bin/generate_markdown_book --input notes.md --config markdown_defaults.yml --output out/notes.rmdoc
+bin/generate_markdown_book --input notes.md --config config/markdown_defaults.yml --output out/notes.rmdoc
 ```
 
 User config is merged onto the built-in defaults, so partial override files are fine.
@@ -62,7 +62,7 @@ Current config areas include:
 
 ## Supported markdown
 
-Current first-pass support includes:
+Current support includes:
 
 - headings
 - paragraphs
@@ -72,8 +72,6 @@ Current first-pass support includes:
 - blockquotes
 - code blocks
 - thematic breaks
-
-The generator emits ordinary positioned YAML `text` and `line` objects. It does not yet add a general-purpose `placement: flow` feature to the YAML renderer itself.
 
 ## Concatenation
 

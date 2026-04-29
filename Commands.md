@@ -14,7 +14,7 @@ Render a single PNG image as strokes.
 bin/generate_image --input examples/cat.png --output out/cat-image.rmdoc
 ```
 
-Use this when you want the image converted into drawable line content instead of depending on native image support on the tablet.
+Use this when you want the image converted into line content (vs. the new native image support).
 
 ## generate_native_image
 
@@ -42,7 +42,7 @@ If `--input` resolves through an external library root from `REMARKABLE_SHAPES_P
 
 ## generate_shape
 
-Render one Ruby shape file.
+Render one Ruby shape file (lambda).
 
 ```bash
 bin/generate_shape --input examples/us-flag.rb --output out/us-flag.rmdoc
@@ -115,11 +115,8 @@ This command:
 - reads the actual glyph coverage from each font JSON
 - writes matching YAML files under `examples/`
 - renders matching `.rmdoc` files under `out/`
-- includes `noto_lines_mono` and `noto_lines_mono_filled` sample pages
+- includes Noto Sans, Noto Sans italic, Noto Mono, and filled variants sample pages
 
 Notes:
 
-- `line_font_mono` uses the base `line_font` glyph coverage, then renders that set with monospaced spacing
-- `noto_lines_mono` renders hollow outline contours; `noto_lines_mono_filled` adds hatch fill strokes
-- invisible or escaped placeholder keys such as literal `\u2008` entries are skipped
 - the generated pages are meant for visual inspection, not as a normative character set definition

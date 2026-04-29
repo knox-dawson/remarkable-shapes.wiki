@@ -9,7 +9,7 @@
 
 Current docs target: `0.9.0-beta.7`
 
-The project, `remarkable-shapes`, has commands to create single-page `.rmdoc` files.
+The project, `remarkable-shapes`, has commands to create single-page (and in some cases multipage) `.rmdoc` files.
 
 Each `.rmdoc` page can contain one or more objects, including images, text, geometric shapes, etc.
 
@@ -29,4 +29,4 @@ Each `.rmdoc` page can contain one or more objects, including images, text, geom
 
 ## Post-processing
 
-- [`rmcat`](https://github.com/kg4zow/rm2-scripts/tree/main/rmcat/) is a tool for combining multiple `.rmdoc` files.
+- [`rmcat`](https://github.com/kg4zow/rm2-scripts/tree/main/rmcat/) (https://github.com/kg4zow/rm2-scripts/tree/main/rmcat/) is a tool for combining multiple `.rmdoc` files.
