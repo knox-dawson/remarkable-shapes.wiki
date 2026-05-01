@@ -148,6 +148,47 @@ Tips:
 - Use `rgba` when you want exact custom color control.
 - Use `brush` when you want a different pen feel, such as highlighter or ballpoint.
 
+## Reusable objects and loops
+
+Objects can be named with `id` and reused later with `use`.
+
+Use `define: true` or `render: false` when you want to define an object without drawing it immediately.
+
+```yaml
+objects:
+  - id: dot
+    define: true
+    type: circle_fill
+    radius: 8
+    color: black
+
+  - use: dot
+    center_x: 100
+    center_y: 100
+```
+
+YAML pages can also define top-level `vars`. Strings like `${...}` are evaluated before rendering.
+
+```yaml
+vars:
+  start_x: 100
+  dx: 40
+```
+
+`loop` repeats one object. Loop variables and their zero-based index values are available in interpolation.
+
+```yaml
+objects:
+  - use: dot
+    loop:
+      col:
+        count: 3
+    center_x: ${start_x + col * dx}
+    center_y: 100
+```
+
+For a fuller guide, see [YAML Reuse and Loops](YAML-Reuse-and-Loops).
+
 ## `line`
 
 Purpose:

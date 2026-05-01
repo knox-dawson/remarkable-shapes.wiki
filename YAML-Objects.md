@@ -1,9 +1,11 @@
 [Home](Home) => [YAML Objects](YAML-Objects)
 
 - [YAML Object Inventory](YAML-Object-Inventory)
+- [YAML Reuse and Loops](YAML-Reuse-and-Loops)
 - [YAML Example: basic-shapes](YAML-Example-basic-shapes)
 - [YAML Example: simple-shapes-grid](YAML-Example-simple-shapes-grid)
 - [YAML Example: grid-percent-annotations](YAML-Example-grid-percent-annotations)
+- [YAML Example: us-flag](YAML-Example-us-flag)
 - [YAML Example: text-and-image](YAML-Example-text-and-image)
 - [YAML Example: more-involved-shapes](YAML-Example-more-involved-shapes)
 - [YAML Example: rm2-outline](YAML-Example-rm2-outline)
@@ -41,3 +43,16 @@
 - `regular_polygon_outline_fill`
 - `parallelogram`
 - `yaml`
+
+## Reuse and loops
+
+YAML pages can also define reusable objects and expand repeated objects before rendering.
+
+- `id` names an object template.
+- `define: true` or `render: false` stores the object without drawing it.
+- `use` draws a copy of a named object, with local keys overriding the template.
+- `vars` defines top-level values used by interpolation.
+- `${...}` interpolates variables and arithmetic expressions.
+- `loop` repeats one object over integer ranges or explicit values.
+
+See [YAML Reuse and Loops](YAML-Reuse-and-Loops).
